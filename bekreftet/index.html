@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>fmly</title>
+<style>
+:root{--bg:#F4F2ED;--fg:#1B1E1B;--muted:#666C64;--accent:#3F6B4A;--ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#13150F;--fg:#ECEEE8;--muted:#9BA294;--accent:#7FAE89;--ink:#11160F;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:26rem;text-align:center}
+.logo{font-weight:700;font-size:1.7rem;letter-spacing:-.04em;color:var(--accent);margin:0 0 1.6rem}
+h1{font-size:1.7rem;line-height:1.2;letter-spacing:-.02em;margin:0 0 .7rem}
+p{margin:0 0 1rem;color:var(--muted)}
+.btn{display:inline-block;margin-top:.6rem;background:var(--accent);color:var(--ink);font-weight:600;text-decoration:none;border-radius:11px;padding:.85rem 1.6rem}
+</style>
+</head>
+<body>
+<main>
+  <p class="logo">fmly</p>
+  <h1 id="tittel">Åpne fmly</h1>
+  <p id="tekst">Gå tilbake til appen og logg inn med e-posten og passordet ditt.</p>
+  <a class="btn" id="knapp" href="fmlynative://" hidden>Åpne fmly</a>
+</main>
+<script>
+(function () {
+  // Supabase legger svaret bak # i adressen. Det kan inneholde innloggingsnøkler, så det fjernes med en gang.
+  var svar = new URLSearchParams(location.hash.slice(1));
+  history.replaceState(null, "", location.pathname);
+  var tittel = document.getElementById("tittel"), tekst = document.getElementById("tekst");
+  if (svar.get("error") || svar.get("error_code")) {
+    tittel.textContent = "Lenken virker ikke lenger";
+    tekst.textContent = "Den er brukt før eller for gammel. E-posten din kan likevel være bekreftet, så prøv å logge inn i fmly først.";
+  } else if (svar.get("access_token")) {
+    tittel.textContent = "E-posten er bekreftet";
+    tekst.textContent = "Gå tilbake til fmly-appen og logg inn med e-posten og passordet du valgte.";
+  }
+  if (/iPhone|iPad|Android/i.test(navigator.userAgent)) document.getElementById("knapp").hidden = false;
+})();
+</script>
+</body>
+</html>
